@@ -124,6 +124,7 @@ class EngineCore:
             self._eep_scale_up_before_kv_init()
 
         # Setup KV Caches and update CacheConfig after profiling.
+        # 初始化kv cache
         kv_cache_config = self._initialize_kv_caches(vllm_config)
         self.structured_output_manager = StructuredOutputManager(vllm_config)
 
@@ -280,6 +281,7 @@ class EngineCore:
         vllm_config.validate_block_size()
 
         # Initialize kv cache and warmup the execution
+        # 在gpu上分配kv cache张量
         self.model_executor.initialize_from_config(kv_cache_configs)
 
         elapsed = time.time() - start
